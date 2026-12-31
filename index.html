@@ -1,20 +1,51 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Studio Marion Digital</title>
-<meta name="description" content="Les jeux de Studio Marion Digital.">
-<style>:root{color-scheme:dark}*{box-sizing:border-box}
-body{margin:0;background:#0d1520;color:#f2f5fa;font:18px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
-main{max-width:44rem;margin:auto;padding:1.5rem 1.1rem 3rem}
-.logo{display:block;width:min(300px,80vw);height:auto;margin:0 auto 1rem}
-h1{font-size:1.5rem;margin:1rem 0}h2{margin:0}p{margin:.4rem 0}a{color:#6fd6ff}a:focus-visible{outline:3px solid #c04bff;outline-offset:2px}
-.jeu{display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;background:#182437;border-radius:1rem;padding:1.2rem}
-.jeu img{width:140px;height:140px;border-radius:1rem}.jeu div{flex:1 1 14rem}
-footer{margin-top:2.5rem}</style></head><body><main>
-<img class="logo" src="logo-studio.jpg" width="480" height="480" alt="Studio Marion Digital">
-<h1>Nos jeux</h1>
-<!-- Un nouveau jeu = un nouveau dossier + une nouvelle section comme celle-ci -->
-<section class="jeu"><img src="mondo-bello/icone.jpg" width="320" height="320" alt=""><div>
-<h2>Mondo-Bello</h2><p>Un monde ouvert pour les enfants, sur Android. Bientôt disponible.</p>
-<p><a href="mondo-bello/">Confidentialité et conditions</a></p></div></section>
+<meta name="description" content="Les jeux et les sites web de Studio Marion Digital.">
+<style>
+:root{color-scheme:dark;--fond:#0d1520;--carte:#182437;--trait:#2c3d57;--texte:#f2f5fa;--doux:#b3c0d4;--cyan:#6fd6ff;--violet:#d58bff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--fond);color:var(--texte);font:18px/1.6 system-ui,sans-serif;overflow-wrap:break-word}
+main,footer{max-width:60rem;margin:auto;padding:0 1.1rem}
+a{color:var(--cyan)}a:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:.3rem}
+p{margin:.4rem 0}h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+nav{position:sticky;top:0;z-index:1;background:var(--fond);border-bottom:1px solid var(--trait);display:flex;justify-content:center;gap:.6rem;padding:.6rem}
+nav a{color:var(--texte);text-decoration:none;font-weight:600;padding:.55rem 1.3rem;border-radius:2rem;border:2px solid var(--trait)}
+nav a:first-child:hover{border-color:var(--cyan)}nav a:last-child:hover{border-color:var(--violet)}
+.logo{display:block;width:min(300px,75vw);height:auto;margin:1rem auto 0}
+section{padding:2.5rem 0 1rem}
+h2{font-size:2rem}section>p{color:var(--doux);margin-bottom:1.3rem}
+#jeux h2{color:var(--cyan)}#sites h2{color:var(--violet)}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr));gap:1.2rem}
+.carte{background:var(--carte);border-radius:1rem;padding:1.3rem;display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center}
+.carte img{width:140px;height:140px;border-radius:1rem}.carte div{flex:1 1 13rem}h3{font-size:1.4rem}
+/* Sites web : une fenêtre de navigateur par création */
+.site{background:var(--carte);border-radius:1rem;overflow:hidden}
+.site::before{content:"";display:block;height:2rem;background:radial-gradient(circle at 1.2rem 50%,var(--cyan) .28rem,transparent .32rem),radial-gradient(circle at 2.2rem 50%,#8aa0ff .28rem,transparent .32rem),radial-gradient(circle at 3.2rem 50%,var(--violet) .28rem,transparent .32rem),var(--trait)}
+.site img{display:block;width:100%;height:auto}.site div{padding:1.3rem}
+footer{margin-top:2.5rem;padding-top:1.2rem;padding-bottom:3rem;border-top:1px solid var(--trait);color:var(--doux)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<nav aria-label="Espaces du site"><a href="#jeux">Jeux</a><a href="#sites">Sites web</a></nav>
+<main>
+<h1 style="margin:0"><img class="logo" src="logo-studio.jpg" width="480" height="480" alt="Studio Marion Digital"></h1>
+
+<section id="jeux"><h2>Jeux</h2><p>Les jeux créés par le studio.</p>
+<div class="grille">
+<!-- Un nouveau jeu = un nouveau dossier + une nouvelle carte comme celle-ci -->
+<article class="carte"><img src="mondo-bello/icone.jpg" width="320" height="320" alt=""><div>
+<h3>Mondo-Bello</h3><p>Un monde ouvert pour les enfants, sur Android. Bientôt disponible.</p>
+<p><a href="mondo-bello/">Confidentialité et conditions</a></p></div></article>
+</div></section>
+
+<section id="sites"><h2>Sites web</h2><p>Les sites web créés par le studio.</p>
+<div class="grille">
+<!-- Une nouvelle création = une carte comme celle-ci (et retirer « Bientôt ici ») :
+<article class="site"><img src="sites/NOM.jpg" width="1200" height="750" alt="Page d'accueil du site NOM"><div>
+<h3>NOM DU SITE</h3><p>Une phrase sur le site.</p><p><a href="https://ADRESSE">Voir le site</a></p></div></article>
+-->
+<article class="site"><div><h3>Bientôt ici</h3><p>Les premières créations seront présentées dans cet espace.</p></div></article>
+</div></section>
+</main>
 <footer><p>Contact : <a href="mailto:studio.mariondigital@gmail.com">studio.mariondigital@gmail.com</a></p><p>© 2026 Studio Marion Digital</p></footer>
-</main></body></html>
+</body></html>
